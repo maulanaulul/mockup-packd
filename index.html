@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PACK-D | Report Mockup v6 - BA, Invoice & Pencapaian Site</title>
+
+  <!-- Demo frontend stack: Bootstrap, Tailwind, Animate, jQuery, JavaScript -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            packRed: '#ff4b4b',
+            packCyan: '#27c2d3',
+            pageBg: '#edf8fb'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PACK-D</div>
+    <button class="hamburger" type="button" aria-label="toggle menu">☰</button>
+    <div class="top-avatar"><span class="avatar-face">👨🏻‍💼</span></div>
+  </header>
+
+  <aside class="sidebar">
+    <section class="user-card">
+      <div class="user-bg"></div>
+      <div class="user-overlay"></div>
+      <div class="user-content">
+        <div class="avatar-big">👨🏻‍💼</div>
+        <div class="user-text">
+          <div class="user-name">Maulana Ulul Azmi</div>
+          <div class="user-role">PACK-D Administrator - JIEP</div>
+        </div>
+        <span class="user-caret">▾</span>
+      </div>
+    </section>
+
+    <nav class="navigation">
+      <p class="nav-title">NAVIGATION MENU</p>
+      <a href="#" class="nav-item"><span class="nav-ico">🛡</span><span>Administrator</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-item"><span class="nav-ico">▣</span><span>Data Master</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-sub"><span>Pola Shift</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-sub"><span>Pola Order</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-sub"><span>Jam Batas Order</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-item"><span class="nav-ico">▣</span><span>Order</span><span class="nav-arrow">‹</span></a>
+      <a href="#" class="nav-item active"><span class="nav-ico">▦</span><span>Report</span><span class="nav-arrow">⌄</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-area">
+    <section class="breadcrumb-box">
+      <a href="#">Home</a><span>›</span><span>Master</span>
+    </section>
+
+    <section class="content-wrap animate__animated animate__fadeIn">
+      <h1 class="page-title">Report</h1>
+
+      <div class="report-panel">
+        <div class="report-tabs-wrap">
+          <ul class="report-tabs scrollable-tabs" id="reportTabs">
+            <li><button class="tab-btn active" data-tab="default">Jumlah Transaksi</button></li>
+            <li><button class="tab-btn" data-tab="default">Packmeal Cost</button></li>
+            <li><button class="tab-btn" data-tab="default">Validasi Roster</button></li>
+            <li><button class="tab-btn" data-tab="default">Akurasi Order</button></li>
+            <li><button class="tab-btn" data-tab="default">Order By Roster</button></li>
+            <li><button class="tab-btn" data-tab="default">Plan Order Meals</button></li>
+            <li><button class="tab-btn" data-tab="default">Tidak Order</button></li>
+            <li><button class="tab-btn" data-tab="default">Deviasi</button></li>
+            <li><button class="tab-btn" data-tab="default">Monitoring</button></li>
+            <li><button class="tab-btn" data-tab="default">Sum Monitoring</button></li>
+            <li><button class="tab-btn invoice-tab" data-tab="invoice">Berita Acara &amp; Invoice</button></li>
+            <li><button class="tab-btn achievement-tab" data-tab="achievement">Pencapaian Site</button></li>
+          </ul>
+        </div>
+
+        <div id="defaultTab" class="tab-content-area active-content">
+          <form class="filter-form original-form">
+            <div class="row g-3 align-items-center">
+              <div class="col-2 label-col">PERIODE:</div>
+              <div class="col-3">
+                <div class="input-group pack-input"><input type="text" class="form-control" /><span class="input-group-text">▣</span></div>
+              </div>
+              <div class="col-2 offset-2 label-col text-end">SAMPAI:</div>
+              <div class="col-3">
+                <div class="input-group pack-input sampai-input"><input type="text" class="form-control" /><span class="input-group-text">▣</span></div>
+              </div>
+              <div class="col-2 label-col">SITE:</div>
+              <div class="col-3">
+                <select class="form-select pack-select"><option>Pilih...</option><option>ASMI</option><option>ARIA</option><option>KPCS</option></select>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="invoiceTab" class="tab-content-area">
+          <section class="invoice-toolbar premium-box">
+            <div class="row g-3 align-items-end">
+              <div class="col-lg-2 col-md-3">
+                <label class="form-label compact-label">BULAN TRANSAKSI</label>
+                <input id="monthFilter" type="month" class="form-control form-control-sm" value="2026-05" />
+              </div>
+              <div class="col-lg-2 col-md-3">
+                <label class="form-label compact-label">SITE</label>
+                <select id="siteFilter" class="form-select form-select-sm"><option value="ASMI" selected>ASMI</option><option value="ARIA">ARIA</option><option value="KPCS">KPCS</option></select>
+              </div>
+              <div class="col-lg-3 col-md-4">
+                <label class="form-label compact-label">VENDOR</label>
+                <select id="vendorFilter" class="form-select form-select-sm"></select>
+              </div>
+              <div class="col-lg-5 col-md-12 text-end action-buttons">
+                <button id="btnFilter" type="button" class="btn btn-sm btn-info text-white">Filter Data</button>
+                <button id="btnDownloadTemplate" type="button" class="btn btn-sm btn-outline-secondary">Download Format Invoice</button>
+                <button id="btnExportPdf" type="button" class="btn btn-sm btn-danger">Export BA to PDF</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="summary-strip secure-summary">
+            <div class="summary-card"><span class="summary-label">Breakfast</span><strong id="totalBreakfast">0</strong></div>
+            <div class="summary-card"><span class="summary-label">Lunch</span><strong id="totalLunch">0</strong></div>
+            <div class="summary-card"><span class="summary-label">Dinner</span><strong id="totalDinner">0</strong></div>
+            <div class="summary-card total-card"><span class="summary-label">Total Quantity</span><strong id="totalQty">0</strong></div>
+            <div class="summary-card total-card"><span class="summary-label">Total Harga</span><strong id="totalAmount">Rp0</strong></div>
+            <div class="summary-card confidential-card"><span class="summary-label">Confidential Token</span><strong>Protected</strong><small>Nilai kode tidak ditampilkan di layar.</small></div>
+          </section>
+
+          <section class="table-section premium-box comparison-section">
+            <div class="section-title-row">
+              <div><h2>Resume Dashboard Perbandingan Quantity</h2><span id="comparisonContext">PACK-D Apps vs Invoice OCR · Achievement otomatis</span></div>
+              <span class="badge-soft cyan">Achievement = Qty Invoice / Qty PACK-D</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm pack-table comparison-table" id="comparisonTable">
+                <thead>
+                  <tr>
+                    <th>Meal</th><th>Qty Apps PACK-D</th><th>Qty Invoice OCR</th><th>Gap Qty</th><th>Achievement</th><th>Unit Price</th><th>Amount Invoice</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="table-section premium-box">
+            <div class="section-title-row">
+              <div><h2>Data Transaksi / Quantity Harian</h2><span id="dataContext">Site ASMI · Vendor - · Periode Mei 2026</span></div>
+              <span class="badge-soft">Tanggal 1 - 31 Mei 2026</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm pack-table" id="transactionTable">
+                <thead><tr><th>No</th><th>Tanggal</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Total Qty</th><th>Total Harga Harian</th></tr></thead>
+                <tbody></tbody>
+                <tfoot><tr><th colspan="2" class="text-end">Grand Total</th><th id="footBreakfast">0</th><th id="footLunch">0</th><th id="footDinner">0</th><th id="footQty">0</th><th id="footAmount">Rp0</th></tr></tfoot>
+              </table>
+            </div>
+          </section>
+
+          <section class="upload-section premium-box">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <div class="upload-card">
+                  <div class="mini-title">SITE UPLOAD AREA</div>
+                  <h3>Upload Berita Acara &amp; Invoice Scan</h3>
+                  <p>Upload BA yang sudah ditandatangani dan invoice yang dibuat dari format resmi. Sistem demo akan menolak dokumen jika confidential token tidak terbaca atau tanda tangan belum terdeteksi.</p>
+                  <div class="validation-hint secure-hint">
+                    <strong>Security rules:</strong><br>
+                    1) Confidential token wajib terbaca oleh OCR.<br>
+                    2) TTD detector wajib menemukan tanda tangan vendor/site.<br>
+                    3) Nilai token tidak ditampilkan pada hasil baca.
+                  </div>
+                  <input id="invoiceUpload" type="file" class="form-control form-control-sm" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt,.html" />
+                  <button id="btnScan" type="button" class="btn btn-sm btn-primary mt-2">Baca Invoice Scan</button>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="ocr-card">
+                  <div class="mini-title">OCR RESULT SIMULATION</div>
+                  <h3>Hasil Baca Invoice Scan</h3>
+                  <div class="row g-2">
+                    <div class="col-md-4"><label class="compact-label">Detected Site</label><input id="detectedSite" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Detected Vendor</label><input id="detectedVendor" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Confidential Token</label><input id="detectedToken" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Breakfast Qty</label><input id="detectedBreakfast" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Lunch Qty</label><input id="detectedLunch" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Dinner Qty</label><input id="detectedDinner" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Unit Price</label><input id="detectedUnitPrice" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">Detected Amount</label><input id="detectedAmount" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-4"><label class="compact-label">TTD Detector</label><input id="detectedSignature" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                    <div class="col-md-12"><label class="compact-label">Validation Status</label><input id="detectedStatus" class="form-control form-control-sm" readonly placeholder="-" /></div>
+                  </div>
+                  <div class="ocr-note" id="ocrNote">Belum ada dokumen yang diproses.</div>
+                  <div class="approval-actions single-action"><button id="btnSubmitApproval" type="button" class="btn btn-sm btn-success" disabled>Submit Approval JIEP</button></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="table-section mt-3 premium-box">
+            <div class="section-title-row">
+              <div><h2>Monitoring Upload &amp; Approval</h2><span>Approval dilakukan oleh Administrator JIEP. View dokumen tersedia untuk melihat file yang di-upload.</span></div>
+              <span class="badge-soft cyan">Demo Approve / Reject</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm pack-table approval-table" id="approvalTable">
+                <thead>
+                  <tr>
+                    <th>No</th><th>Nama Dokumen</th><th>View Dokumen</th><th>Site</th><th>Vendor</th><th>Periode</th><th>Qty Invoice</th><th>Harga Invoice</th><th>Token</th><th>TTD</th><th>Status</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div id="achievementTab" class="tab-content-area">
+          <section class="invoice-toolbar premium-box">
+            <div class="section-title-row mb-0">
+              <div><h2>Pencapaian Site</h2><span>Dashboard demo pencapaian site berdasarkan perbandingan Qty PACK-D Apps dan Qty Invoice OCR.</span></div>
+              <span class="badge-soft cyan">Achievement bulanan</span>
+            </div>
+          </section>
+          <section class="all-site-resume premium-box">
+            <div class="all-site-copy">
+              <span class="mini-title">RESUME ALL SITE</span>
+              <h3>Achievement Seluruh Site</h3>
+              <p>Persentase dihitung dari total Qty Invoice OCR dibandingkan dengan total Qty PACK-D Apps seluruh site dan vendor.</p>
+            </div>
+            <div class="all-site-score">
+              <span>Overall Achievement</span>
+              <strong id="achOverallPercent">0%</strong>
+            </div>
+            <div class="all-site-meta">
+              <div><span>Total Gap Qty</span><strong id="achOverallGap">0</strong></div>
+              <div><span>Status</span><strong id="achOverallStatus">-</strong></div>
+            </div>
+          </section>
+          <section class="summary-strip achievement-cards">
+            <div class="summary-card"><span class="summary-label">Avg Site Achievement</span><strong id="achAvg">0%</strong></div>
+            <div class="summary-card"><span class="summary-label">Best Site</span><strong id="achBestSite">-</strong></div>
+            <div class="summary-card"><span class="summary-label">Total Apps Qty</span><strong id="achAppsQty">0</strong></div>
+            <div class="summary-card"><span class="summary-label">Total Invoice Qty</span><strong id="achInvoiceQty">0</strong></div>
+            <div class="summary-card total-card"><span class="summary-label">Invoice Amount</span><strong id="achInvoiceAmount">Rp0</strong></div>
+          </section>
+
+          <section class="table-section premium-box">
+            <div class="section-title-row">
+              <div><h2>Resume Pencapaian per Site</h2><span>Setiap site diringkas dari seluruh vendor aktif pada site tersebut.</span></div>
+              <span class="badge-soft">Perbandingan Qty Apps vs Invoice</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm pack-table achievement-table" id="siteAchievementTable">
+                <thead>
+                  <tr>
+                    <th>No</th><th>Site</th><th>Jumlah Vendor</th><th>Qty Total Apps PACK-D</th><th>Qty Total Invoice OCR</th><th>Gap Qty</th><th>Achievement</th><th>Total Amount Invoice</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="table-section premium-box vendor-detail-section">
+            <div class="section-title-row">
+              <div><h2>Detail Vendor per Site</h2><span>Detail tetap tersedia sebagai drill-down apabila Administrator perlu melihat sumber deviasi per vendor.</span></div>
+              <span class="badge-soft cyan">Drill Down Vendor</span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-bordered table-sm pack-table achievement-table" id="vendorAchievementTable">
+                <thead><tr><th>No</th><th>Site</th><th>Vendor</th><th>Qty PACK-D Apps</th><th>Qty Invoice OCR</th><th>Gap</th><th>Achievement</th><th>Total Amount Invoice</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footerbar"><div class="footer-icons"><span>⚙</span><span>✉</span><span>⏻</span></div><div class="copyright">© 2026 PT Pamapersada Nusantara</div></footer>
+
+  <div class="modal fade" id="documentViewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content premium-modal">
+        <div class="modal-header"><h5 class="modal-title">View Dokumen Upload</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="docPreviewBody"></div>
+        <div class="modal-footer"><button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Tutup</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="approvalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+      <div class="modal-content premium-modal approval-modal">
+        <div class="modal-header"><h5 class="modal-title">Approval Administrator JIEP</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <div class="approval-context" id="approvalContext">-</div>
+          <div class="approval-compare-box" id="approvalCompareBox">
+            <div><span>Qty Apps PACK-D</span><strong id="modalAppsQty">0</strong></div>
+            <div><span>Qty Invoice OCR</span><strong id="modalInvoiceQty">0</strong></div>
+            <div><span>Deviasi Qty</span><strong id="modalQtyGap">0</strong></div>
+            <div><span>Achievement</span><strong id="modalAchievement">0%</strong></div>
+          </div>
+          <div class="alert alert-info py-2 mb-3">Administrator dapat membandingkan Qty Apps PACK-D dengan Qty Invoice OCR, lalu melanjutkan angka hasil OCR atau mengedit Qty dan Harga sebelum approve.</div>
+          <div class="row g-2">
+            <div class="col-md-6"><label class="compact-label">Qty Invoice</label><input id="approveQty" type="number" min="0" class="form-control form-control-sm" /></div>
+            <div class="col-md-6"><label class="compact-label">Harga Invoice</label><input id="approveAmount" type="number" min="0" class="form-control form-control-sm" /></div>
+          </div>
+        </div>
+        <div class="modal-footer flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button id="btnApproveKeep" type="button" class="btn btn-sm btn-success">Lanjutkan dengan Angka yang Ada</button>
+          <button id="btnApproveEdited" type="button" class="btn btn-sm btn-danger">Simpan Edit &amp; Approve</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

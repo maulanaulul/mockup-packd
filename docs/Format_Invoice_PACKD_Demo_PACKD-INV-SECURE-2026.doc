@@ -1,0 +1,48 @@
+<html>
+<head>
+<meta charset="utf-8">
+<title>PACK-D Premium Invoice Format</title>
+<style>
+@page { size: A4 landscape; margin: 22mm 18mm 18mm 18mm; }
+body { font-family: Arial, sans-serif; color: #263842; }
+.header { background: #ff4b4b; color: #fff; padding: 18px 22px; border-radius: 12px; }
+.brand { font-size: 28px; font-weight: 800; letter-spacing: 1px; }
+.subtitle { font-size: 13px; margin-top: 4px; }
+.code { margin-top: 12px; background: #fff; color: #d83e3e; padding: 9px 12px; border-radius: 8px; display: inline-block; font-weight: 800; border: 2px solid #ffd7d7; }
+.grid { width: 100%; border-collapse: collapse; margin: 18px 0; }
+.grid td { padding: 8px 10px; border: 1px solid #d8e4e9; }
+.label { background: #f2f6f8; color: #5c707a; font-weight: 700; width: 18%; }
+.data { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.data th { background: #263842; color: #fff; padding: 8px; border: 1px solid #1d2b33; font-size: 11px; text-transform: uppercase; }
+.data td { padding: 7px 8px; border: 1px solid #d8e4e9; font-size: 11px; text-align: center; }
+.signature { margin-top: 22px; width: 100%; border-collapse: collapse; }
+.signature td { width: 33.33%; text-align: center; border: 1px solid #d8e4e9; padding: 14px; height: 110px; vertical-align: top; }
+.watermark { position: fixed; top: 46%; left: 20%; color: #eeeeee; font-size: 72px; font-weight: 800; transform: rotate(-24deg); z-index: -1; }
+</style>
+</head>
+<body>
+<div class="watermark">PACKD APPS</div>
+<div class="header">
+  <div class="brand">PACK-D INVOICE FORMAT</div>
+  <div class="subtitle">Format resmi invoice packmeal berdasarkan Berita Acara transaksi harian.</div>
+  <div class="code">KODE VALIDASI DOKUMEN: PACKD-INV-SECURE-2026</div>
+</div>
+<table class="grid">
+  <tr><td class="label">Nomor Invoice</td><td>INV/PACKD/ASMI/MEI-2026/001</td><td class="label">Tanggal Generate</td><td>01 Juni 2026</td></tr>
+  <tr><td class="label">Site</td><td>ASMI</td><td class="label">Vendor</td><td>PT Boga Sejahtera Mandiri</td></tr>
+  <tr><td class="label">Periode</td><td>Mei 2026</td><td class="label">Harga Satuan</td><td>Rp25.000</td></tr>
+  <tr><td class="label">Total Quantity</td><td>Diisi otomatis dari BA</td><td class="label">Total Tagihan</td><td>Diisi otomatis dari BA</td></tr>
+</table>
+<table class="data">
+  <thead><tr><th>No</th><th>Tanggal</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th><th>Total Qty</th><th>Total Harga Harian</th></tr></thead>
+  <tbody><tr><td>1</td><td>01 Mei 2026</td><td>Contoh</td><td>Contoh</td><td>Contoh</td><td>Contoh</td><td>Contoh</td></tr></tbody>
+</table>
+<table class="signature">
+  <tr>
+    <td><strong>Dibuat oleh Vendor</strong><br><br><br><br>(___________________)</td>
+    <td><strong>Diverifikasi Site</strong><br><br><br><br>(___________________)</td>
+    <td><strong>Disetujui Administrator JIEP</strong><br><br><br><br>(___________________)</td>
+  </tr>
+</table>
+</body>
+</html>
